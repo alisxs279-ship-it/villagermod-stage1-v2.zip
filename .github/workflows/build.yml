@@ -18,3 +18,4 @@ jobs:
         with:
           name: mod
           path: mod/build/libs/*.jar
+          java-version: 25
