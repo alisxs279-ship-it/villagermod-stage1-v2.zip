@@ -13,6 +13,7 @@ jobs:
         with:
           gradle-version: 9.2.1
       - run: unzip -o "guard (1).zip"
+      - run: sed -i 's/menu(player, v,/menu((ServerPlayerEntity) player, v,/' src/main/java/com/example/villagerguard/VillagerGuard.java
       - run: gradle build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
