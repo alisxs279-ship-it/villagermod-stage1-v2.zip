@@ -9,13 +9,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: 9.2.1
-      - run: unzip -o "guard (1).zip"
-      - run: sed -i 's/menu(player, v,/menu((ServerPlayerEntity) player, v,/' src/main/java/com/example/villagerguard/VillagerGuard.java
-      - run: gradle build --no-daemon
+      - run: unzip -o villager-anim.zip && chmod +x gradlew && ./gradlew build
       - uses: actions/upload-artifact@v4
         with:
-          name: villagerguard
+          name: mod
           path: build/libs/*.jar
